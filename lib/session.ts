@@ -1,3 +1,4 @@
+import "server-only";
 import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
@@ -63,7 +64,8 @@ export async function verifySession(){
                 select:{
                     id:true,
                     name:true,
-                    email:true
+                    email:true,
+                    role:true
                 }
             }
         }
@@ -102,3 +104,4 @@ export async function deleteSession(){
     }
     cookieStore.delete(SESSION_COOKIE_NAME);
 }
+
